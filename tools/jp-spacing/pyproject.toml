@@ -1,0 +1,17 @@
+[project]
+authors = [
+  { name = "A.suzuki", email = "suzu.devworks@gmail.com" },
+]
+dependencies = []
+description = "Add spaces around Latin tokens in Japanese Markdown and text"
+name = "jp-spacing"
+readme = "README.md"
+requires-python = ">=3.13"
+version = "0.1.0"
+
+[project.scripts]
+jp-spacing = "jp_spacing.cli:main"
+
+[build-system]
+build-backend = "uv_build"
+requires = ["uv_build>=0.14.0,<0.15.0"]

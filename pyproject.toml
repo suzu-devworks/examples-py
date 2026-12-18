@@ -9,8 +9,8 @@ requires-python = ">=3.13"
 version = "0.1.0"
 
 [tool.uv.workspace]
-exclude = ["packages/*/*scripts", "tools/*"]
-members = ["packages/*/*"]
+exclude = ["packages/*/*scripts"]
+members = ["packages/*/*", "tools/*"]
 
 [dependency-groups]
 dev = [
