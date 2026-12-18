@@ -6,9 +6,11 @@ on:
       - "main"
     paths:
       - "packages/**"
+      - "tools/**"
   pull_request:
     paths:
       - "packages/**"
+      - "tools/**"
       - ".github/workflows/py-ci.yaml"
   workflow_dispatch:
 
@@ -22,6 +24,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ["3.13", "3.14", "3.15"]
     permissions:
       contents: read
 
@@ -37,25 +42,26 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version-file: "pyproject.toml"
+        python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
-      run: uv sync --all-packages --all-extras
+      run: uv sync --all-packages --all-extras --python "${{ matrix.python-version }}"
 
     - name: Lint with ruff
       uses: astral-sh/ruff-action@v4.1.0
       with:
-        src: ./packages
+        src: ./packages ./tools
 
     - name: Lint with Mypy
-      run: uv run mypy --config-file=./.mypy.ini ./packages
+      run: uv run mypy --config-file=./.mypy.ini ./packages ./tools
 
     - name: Test with pytest
       run: |
         uv run pytest \
           --junitxml=./test-results/pytest-report.xml \
           --ignore=./packages/web/examples-playwright/ \
-          ./packages
+          ./packages \
+          ./tools
 
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
