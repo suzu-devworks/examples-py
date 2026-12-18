@@ -5,11 +5,11 @@ authors = [
 description = "Add your description here"
 name = "examples-py"
 readme = "README.md"
-requires-python = ">= 3.12,< 3.14"
+requires-python = ">=3.13"
 version = "0.1.0"
 
 [tool.uv.workspace]
-exclude = ["packages/*/*scripts"]
+exclude = ["packages/*/*scripts", "tools/*"]
 members = ["packages/*/*"]
 
 [dependency-groups]

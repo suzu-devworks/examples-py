@@ -23,6 +23,7 @@
     "fastapi",
     "isort",
     "mypy",
+    "pipx",
     "pycache",
     "pyclean",
     "pyproject",
